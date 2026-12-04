@@ -43,7 +43,7 @@ ASHRAE psychrometrics and building thermal loads, pipe and duct network hydrauli
 - Computes moist-air properties (saturation vapor pressure, humidity ratio, enthalpy, dew point, wet-bulb temperature, and density) in base SI units alongside JSON climate and design packs.
 - Calculates steady-state heating/cooling loads, 24-hour ASHRAE Radiant Time Series (RTS) cooling profiles, solar irradiation, and OTTV/RTTV envelope thermal transfer checks.
 - Solves pressurized pipe networks using the Global Gradient Algorithm across CPU, CUDA, or WebGPU via [numr](https://github.com/ml-rust/numr), and sizes air ducts with equal-friction and static-regain methods.
-- Balances looped and tree fire sprinkler systems (NFPA 13, EN 12845, MS 1910) with K-factor nozzle discharge, Hazen-Williams pipe losses, and pump duty-point checks.
+- Balances looped and tree fire sprinkler systems using config-driven hazard packs (NFPA 13, EN 12845, or custom JSON) with K-factor nozzle discharge, Hazen-Williams pipe losses, and supply curve checks.
 
 Not supported yet:
 
@@ -58,7 +58,7 @@ Not supported yet:
 | [`mepr-core`](crates/mepr-core) | Canonical SI types, ASHRAE psychrometrics, fluid/duct/pipe/envelope primitives, and JSON climate and design packs |
 | [`mepr-thermal`](crates/mepr-thermal) | Steady-state heating/cooling loads, 24-hour ASHRAE RTS cooling profiles, solar gains, and OTTV/RTTV checks |
 | [`mepr-fluid`](crates/mepr-fluid) | Global Gradient Algorithm pipe network solver on `numr` (Hazen-Williams and Darcy-Weisbach) plus equal-friction and static-regain duct sizing |
-| [`mepr-fire`](crates/mepr-fire) | NFPA 13, EN 12845, and MS 1910 remote-area fire sprinkler hydraulics, K-factor discharge, and pump duty-point checks |
+| [`mepr-fire`](crates/mepr-fire) | Config-driven NFPA 13 and EN 12845 remote-area fire sprinkler hydraulics, K-factor discharge, and supply curve checks |
 
 ## Backends
 
@@ -75,21 +75,28 @@ Requires Rust 1.95 or newer.
 Evaluate moist-air enthalpy and humidity ratio at standard atmospheric pressure, or solve a pressurized pipe network:
 
 ```rust
-use mepr::core::{MoistAirState, Pressure, Temperature};
-use mepr::fluid::{CpuRuntime, PipeNetwork, solve_pipe_network};
+use mepr::core::{MoistAirState, STANDARD_ATMOSPHERIC_PA};
+use mepr::fluid::{FrictionFormula, GgaConfig, LinkId, NodeId, PipeNetwork, solve_pipe_network_cpu};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let air = MoistAirState::from_dry_bulb_rh(
-        Temperature::from_celsius(24.0),
-        0.50,
-        Pressure::standard_atm(),
-    )?;
-    println!("humidity ratio: {:.5} kg/kg", air.humidity_ratio());
+    let air = MoistAirState::from_db_rh(24.0, 0.50, STANDARD_ATMOSPHERIC_PA)?;
+    println!("humidity ratio: {:.5} kg/kg", air.humidity_ratio);
 
     let mut net = PipeNetwork::new();
-    // Add reservoirs, junctions, and pipes, then solve head and flow.
-    let result = solve_pipe_network::<CpuRuntime>(&net)?;
-    println!("converged in {} iterations", result.iterations());
+    net.add_reservoir(NodeId(1), 40.0)?;
+    net.add_junction(NodeId(2), 5.0, 0.015)?;
+    net.add_pipe(
+        LinkId(1),
+        NodeId(1),
+        NodeId(2),
+        120.0,
+        0.10,
+        1.5,
+        FrictionFormula::HazenWilliams { c_factor: 130.0 },
+    )?;
+
+    let sol = solve_pipe_network_cpu(&net, &GgaConfig::default())?;
+    println!("converged in {} iterations", sol.iterations);
     Ok(())
 }
 ```
