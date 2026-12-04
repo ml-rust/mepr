@@ -1,0 +1,96 @@
+{
+  "id": "fire-hazards-reference",
+  "name": "Reference Fire Sprinkler Hazard Classifications (NFPA 13 and EN 12845 Style)",
+  "classes": [
+    {
+      "id": "light_hazard",
+      "name": "Light Hazard (LH)",
+      "design_density_mm_min": 4.1,
+      "remote_area_m2": 139.0,
+      "max_coverage_per_head_m2": 18.6,
+      "min_operating_pressure_bar": 0.5,
+      "hose_stream_allowance_l_min": 380.0,
+      "duration_min": 30.0
+    },
+    {
+      "id": "ordinary_hazard_1",
+      "name": "Ordinary Hazard Group 1 (OH1)",
+      "design_density_mm_min": 6.1,
+      "remote_area_m2": 139.0,
+      "max_coverage_per_head_m2": 12.1,
+      "min_operating_pressure_bar": 0.5,
+      "hose_stream_allowance_l_min": 950.0,
+      "duration_min": 60.0
+    },
+    {
+      "id": "ordinary_hazard_2",
+      "name": "Ordinary Hazard Group 2 (OH2)",
+      "design_density_mm_min": 8.1,
+      "remote_area_m2": 139.0,
+      "max_coverage_per_head_m2": 12.1,
+      "min_operating_pressure_bar": 0.5,
+      "hose_stream_allowance_l_min": 950.0,
+      "duration_min": 60.0
+    },
+    {
+      "id": "extra_hazard_1",
+      "name": "Extra Hazard Group 1 (EH1)",
+      "design_density_mm_min": 12.2,
+      "remote_area_m2": 232.0,
+      "max_coverage_per_head_m2": 9.3,
+      "min_operating_pressure_bar": 0.5,
+      "hose_stream_allowance_l_min": 1890.0,
+      "duration_min": 90.0
+    },
+    {
+      "id": "extra_hazard_2",
+      "name": "Extra Hazard Group 2 (EH2)",
+      "design_density_mm_min": 16.3,
+      "remote_area_m2": 232.0,
+      "max_coverage_per_head_m2": 9.3,
+      "min_operating_pressure_bar": 0.5,
+      "hose_stream_allowance_l_min": 1890.0,
+      "duration_min": 120.0
+    },
+    {
+      "id": "en_lh",
+      "name": "EN-Style Light Hazard (LH)",
+      "design_density_mm_min": 2.25,
+      "remote_area_m2": 84.0,
+      "max_coverage_per_head_m2": 21.0,
+      "min_operating_pressure_bar": 0.7,
+      "hose_stream_allowance_l_min": 0.0,
+      "duration_min": 30.0
+    },
+    {
+      "id": "en_oh1",
+      "name": "EN-Style Ordinary Hazard 1 (OH1)",
+      "design_density_mm_min": 5.0,
+      "remote_area_m2": 72.0,
+      "max_coverage_per_head_m2": 12.0,
+      "min_operating_pressure_bar": 0.35,
+      "hose_stream_allowance_l_min": 0.0,
+      "duration_min": 60.0
+    },
+    {
+      "id": "en_oh2",
+      "name": "EN-Style Ordinary Hazard 2 (OH2)",
+      "design_density_mm_min": 5.0,
+      "remote_area_m2": 144.0,
+      "max_coverage_per_head_m2": 12.0,
+      "min_operating_pressure_bar": 0.35,
+      "hose_stream_allowance_l_min": 0.0,
+      "duration_min": 60.0
+    },
+    {
+      "id": "en_oh3",
+      "name": "EN-Style Ordinary Hazard 3 (OH3)",
+      "design_density_mm_min": 5.0,
+      "remote_area_m2": 216.0,
+      "max_coverage_per_head_m2": 12.0,
+      "min_operating_pressure_bar": 0.35,
+      "hose_stream_allowance_l_min": 0.0,
+      "duration_min": 60.0
+    }
+  ]
+}
