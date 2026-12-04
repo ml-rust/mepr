@@ -1,0 +1,73 @@
+[workspace]
+members = ["crates/*"]
+default-members = [".", "crates/*"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "Apache-2.0"
+repository = "https://github.com/ml-rust/mepr"
+publish = true
+
+[workspace.dependencies]
+numr = { version = "1.0", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2.0"
+mepr-core = { path = "crates/mepr-core", version = "=0.1.0" }
+mepr-thermal = { path = "crates/mepr-thermal", version = "=0.1.0" }
+mepr-fluid = { path = "crates/mepr-fluid", version = "=0.1.0" }
+mepr-fire = { path = "crates/mepr-fire", version = "=0.1.0" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+unreachable = "deny"
+
+[package]
+name = "mepr"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Pure-Rust MEP engineering library: ASHRAE psychrometrics and thermal loads, pipe and duct network hydraulics on numr, and fire sprinkler sizing"
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["mep", "hvac", "hydraulics", "psychrometrics", "sprinkler"]
+categories = ["science", "mathematics", "simulation"]
+publish.workspace = true
+exclude = [".agents/", ".claude/", "resource/", ".github/", "crates/"]
+
+[dependencies]
+mepr-core = { workspace = true }
+mepr-thermal = { workspace = true }
+mepr-fluid = { workspace = true, default-features = false }
+mepr-fire = { workspace = true, default-features = false }
+
+[features]
+default = ["rayon"]
+rayon = ["mepr-fluid/rayon", "mepr-fire/rayon"]
+cuda = ["mepr-fluid/cuda", "mepr-fire/cuda"]
+wgpu = ["mepr-fluid/wgpu", "mepr-fire/wgpu"]
+
+[lints]
+workspace = true
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

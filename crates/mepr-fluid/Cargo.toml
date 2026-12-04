@@ -1,0 +1,23 @@
+[package]
+name = "mepr-fluid"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Pressurized pipe network Global Gradient Algorithm (Todini-Pilati / EPANET 2.2 parity with Hazen-Williams and Darcy-Weisbach friction) on numr, plus equal-friction and static-regain HVAC duct sizing"
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+mepr-core = { workspace = true }
+numr = { workspace = true }
+thiserror = { workspace = true }
+
+[features]
+default = ["rayon"]
+rayon = ["numr/rayon"]
+cuda = ["numr/cuda"]
+wgpu = ["numr/wgpu"]
+
+[lints]
+workspace = true
