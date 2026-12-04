@@ -1,0 +1,26 @@
+{
+  "label": "Generic Temperate ASHRAE-Style Envelope Reference",
+  "alpha_conduction": 1.0,
+  "alpha_fenestration_conduction": 1.0,
+  "alpha_solar": 1.0,
+  "td_eq": 10.0,
+  "dt_fenestration": 5.0,
+  "sf_by_orientation": {
+    "north": 75.0,
+    "northeast": 120.0,
+    "east": 175.0,
+    "southeast": 185.0,
+    "south": 165.0,
+    "southwest": 195.0,
+    "west": 190.0,
+    "northwest": 125.0,
+    "roof_horizontal": 210.0
+  },
+  "max_ottv": 45.0,
+  "max_rttv": 20.0,
+  "roof_td_eq": 22.0,
+  "roof_dt_fenestration": 6.0,
+  "roof_alpha_solar": 1.0,
+  "roof_solar_factor": 210.0,
+  "use_wall_solar_absorptance": false
+}
