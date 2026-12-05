@@ -5,4 +5,5 @@
 pub use mepr_core as core;
 pub use mepr_fire as fire;
 pub use mepr_fluid as fluid;
+pub use mepr_fluid::duct;
 pub use mepr_thermal as thermal;

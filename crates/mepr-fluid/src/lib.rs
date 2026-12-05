@@ -2,6 +2,8 @@
 //! Hazen-Williams and Darcy-Weisbach/Swamee-Jain friction) on `numr::Runtime`, plus
 //! equal-friction and static-regain HVAC duct sizing.
 
+#![forbid(unsafe_code)]
+
 pub mod duct;
 pub mod error;
 pub mod hydraulics;
@@ -9,9 +11,12 @@ pub mod network;
 pub mod solver;
 
 pub use duct::{
-    DuctLossResult, DuctShape, DuctSizingResult, GALVANIZED_STEEL_ROUGHNESS_M, StaticRegainResult,
-    StaticRegainSection, duct_pressure_loss, size_duct_equal_friction, size_duct_run_static_regain,
-    size_duct_static_regain, size_rectangular_duct_equal_friction,
+    DEFAULT_STATIC_REGAIN_FACTOR, DuctLossResult, DuctSectionId, DuctShape, DuctSizingMethod,
+    DuctSizingResult, DuctTreeConfig, DuctTreeSection, DuctTreeSolution,
+    GALVANIZED_STEEL_ROUGHNESS_M, STANDARD_DUCT_INCREMENT_25MM_M, STANDARD_DUCT_INCREMENT_50MM_M,
+    SizedDuctSection, StaticRegainResult, StaticRegainSection, duct_pressure_loss,
+    size_duct_equal_friction, size_duct_run_static_regain, size_duct_static_regain, size_duct_tree,
+    size_rectangular_duct_equal_friction,
 };
 pub use error::{FluidError, Result};
 pub use hydraulics::{
