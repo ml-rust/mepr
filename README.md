@@ -42,7 +42,7 @@ ASHRAE psychrometrics and building thermal loads, pipe and duct network hydrauli
 
 - Computes moist-air properties (saturation vapor pressure, humidity ratio, enthalpy, dew point, wet-bulb temperature, and density) in base SI units alongside JSON climate and design packs.
 - Calculates steady-state heating/cooling loads, 24-hour ASHRAE Radiant Time Series (RTS) cooling profiles, solar irradiation, and OTTV/RTTV envelope thermal transfer checks.
-- Solves pressurized pipe networks using the Global Gradient Algorithm across CPU, CUDA, or WebGPU via [numr](https://github.com/ml-rust/numr), and sizes air ducts with equal-friction and static-regain methods.
+- Solves pressurized pipe networks using the Global Gradient Algorithm across CPU, CUDA, or WebGPU via [numr](https://github.com/ml-rust/numr), sizes air ducts with equal-friction and static-regain methods, and sizes domestic water pipe trees from fixture units.
 - Balances looped and tree fire sprinkler systems using config-driven hazard packs (NFPA 13, EN 12845, or custom JSON) with K-factor nozzle discharge, Hazen-Williams pipe losses, and supply curve checks.
 
 Not supported yet:

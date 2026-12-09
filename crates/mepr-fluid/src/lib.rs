@@ -1,6 +1,6 @@
 //! Pressurized pipe network Global Gradient Algorithm (Todini-Pilati / EPANET 2.2 parity with
 //! Hazen-Williams and Darcy-Weisbach/Swamee-Jain friction) on `numr::Runtime`, plus
-//! equal-friction and static-regain HVAC duct sizing.
+//! equal-friction and static-regain HVAC duct sizing, and domestic water plumbing tree sizing.
 
 #![forbid(unsafe_code)]
 
@@ -8,6 +8,7 @@ pub mod duct;
 pub mod error;
 pub mod hydraulics;
 pub mod network;
+pub mod plumbing;
 pub mod solver;
 
 pub use duct::{
@@ -25,6 +26,12 @@ pub use hydraulics::{
 };
 pub use network::{
     FrictionFormula, Link, LinkId, LinkKind, Node, NodeId, NodeKind, PipeNetwork, PumpCurve,
+};
+pub use plumbing::{
+    BoreSelection, DemandTable, FixtureDemandCurve, GPM_TO_M3_S, NOMINAL_BORES_MM,
+    PlumbingSizingConfig, PlumbingTreeNode, PlumbingTreeReport, PlumbingViolation,
+    SizedPlumbingSegment, fixture_units_to_flow_m3_s, select_nominal_bore_dn, size_plumbing_tree,
+    size_plumbing_tree_cpu,
 };
 pub use solver::{
     FluidProperties, GgaConfig, NetworkSolution, solve_pipe_network, solve_pipe_network_cpu,
