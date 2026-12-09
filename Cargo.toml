@@ -20,6 +20,7 @@ mepr-core = { path = "crates/mepr-core", version = "=0.2.0" }
 mepr-thermal = { path = "crates/mepr-thermal", version = "=0.2.0" }
 mepr-fluid = { path = "crates/mepr-fluid", version = "=0.2.0" }
 mepr-fire = { path = "crates/mepr-fire", version = "=0.2.0" }
+mepr-acoustics = { path = "crates/mepr-acoustics", version = "=0.2.0" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
@@ -52,6 +53,7 @@ mepr-core = { workspace = true }
 mepr-thermal = { workspace = true }
 mepr-fluid = { workspace = true, default-features = false }
 mepr-fire = { workspace = true, default-features = false }
+mepr-acoustics = { workspace = true }
 
 [features]
 default = ["rayon"]

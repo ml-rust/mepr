@@ -2,6 +2,7 @@
 
 #![forbid(unsafe_code)]
 
+pub use mepr_acoustics as acoustics;
 pub use mepr_core as core;
 pub use mepr_fire as fire;
 pub use mepr_fluid as fluid;

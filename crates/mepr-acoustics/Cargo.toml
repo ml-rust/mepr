@@ -1,0 +1,17 @@
+[package]
+name = "mepr-acoustics"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "ISO 3382-1/2 octave-band room acoustics solver: Sabine, Eyring-Norris, and Fitzroy reverberation time, EDT, C80 clarity, and IEC 60268-16 STI"
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+mepr-core = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[lints]
+workspace = true
