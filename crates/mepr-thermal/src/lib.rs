@@ -5,15 +5,21 @@
 
 mod validate;
 
+pub mod daylight;
 pub mod envelope;
+pub mod iso52016;
 pub mod ottv;
 pub mod rts;
 pub mod solar;
 
+pub use daylight::{
+    DaylightAutonomyResult, DaylightConfig, DaylightSensorPoint, evaluate_daylight_autonomy,
+};
 pub use envelope::{
     FloorElement, FloorExposure, GlazingAssembly, GlazingElement, GlazingKind, MaterialLayer,
     OpaqueAssembly, OpaqueWall, RoofElement, SurfaceFilm, ThermalMass, ZoneEnvelope,
 };
+pub use iso52016::{Iso52016AnnualResult, Iso52016Config, solve_iso52016_annual};
 pub use ottv::{
     CompassDirection, OrientationSolarFactors, OttvConfig, OttvReport, RttvReport, evaluate_ottv,
     evaluate_rttv,
