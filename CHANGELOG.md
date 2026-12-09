@@ -7,6 +7,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-09
+
+### Added
+
+- `mepr-core`: add EnergyPlus EPW and NREL TMY3 8760-hour weather parsers (`weather`: `parse_epw`, `parse_tmy3`, `WeatherYear`).
+- `mepr-thermal`: add ISO 52016-1 multi-node RC annual thermal solver with ASHRAE 140 / BESTEST Case 600 and Case 900 verification (`iso52016`), plus Perez-sky `sDA 300/50%` and `ASE 1000,250` daylight autonomy (`daylight`).
+- `mepr-acoustics`: add ISO 3382-1/2 octave-band (`125 Hz..=4 kHz`) Sabine, Eyring-Norris, and Fitzroy `RT60`, `EDT`, `C80`, critical distance, and IEC 60268-16 `STI` room acoustics crate re-exported as `mepr::acoustics`.
+
 ## [0.2.0] - 2026-12-05
 
 ### Added
