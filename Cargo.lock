@@ -476,7 +476,7 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
 name = "mepr"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "mepr-acoustics",
  "mepr-core",
@@ -487,7 +487,7 @@ dependencies = [
 
 [[package]]
 name = "mepr-acoustics"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "mepr-core",
  "serde",
@@ -496,7 +496,7 @@ dependencies = [
 
 [[package]]
 name = "mepr-core"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -505,7 +505,7 @@ dependencies = [
 
 [[package]]
 name = "mepr-fire"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "mepr-core",
  "mepr-fluid",
@@ -517,7 +517,7 @@ dependencies = [
 
 [[package]]
 name = "mepr-fluid"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "mepr-core",
  "numr",
@@ -526,7 +526,7 @@ dependencies = [
 
 [[package]]
 name = "mepr-thermal"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "mepr-core",
  "serde",

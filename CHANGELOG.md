@@ -7,6 +7,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-10
+
 ### Added
 
 - `plumbing`: Domestic water pipe trees are sized from IPC or EN 806-3 fixture units, with solved node pressures and limit violations reported. Pass your own demand table to replace the built-in curves.
